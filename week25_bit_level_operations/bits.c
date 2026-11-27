@@ -118,15 +118,15 @@ int main(void)
            (f & PERM_EXEC) == 0);
 
     puts("\n== packing and unpacking ==");
-    uint32_t colour = rgb_pack(255, 128, 64);
-    printf("  rgb(255,128,64) = 0x%06X  ", colour);
-    print_bits(colour, 24);
+    uint32_t color = rgb_pack(255, 128, 64);
+    printf("  rgb(255,128,64) = 0x%06X  ", color);
+    print_bits(color, 24);
     putchar('\n');
     uint8_t r, g, b;
-    rgb_unpack(colour, &r, &g, &b);
+    rgb_unpack(color, &r, &g, &b);
     printf("  unpacked        = (%u, %u, %u)\n", r, g, b);
-    printf("  without the mask, (colour >> 8) = 0x%X  <-- red bits still there\n",
-           colour >> 8);
+    printf("  without the mask, (color >> 8) = 0x%X  <-- red bits still there\n",
+           color >> 8);
 
     puts("\n== shifting ==");
     uint32_t v = 0x0000000Fu;

@@ -78,7 +78,7 @@ typedef struct Map Map;
 
 static size_t hash_string(const char *s)
 {
-    size_t h = 1469598103934665603u;
+    size_t h = 14695981039346656037u;
     for (; *s != '\0'; s++) {
         h ^= (unsigned char)*s;
         h *= 1099511628211u;

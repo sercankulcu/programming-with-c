@@ -83,6 +83,6 @@ reviewing somebody else's change, so it ships the diff as submitted and the
 version that came out of the review; the function still compiles on its own,
 because surviving `-Wall -Wextra` is part of reviewing it.
 
-## Licence
+## License
 
 MIT for the code. The lecture notes on the site are a separate work.

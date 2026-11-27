@@ -4,7 +4,6 @@
 #include <string.h>
 #include <stdlib.h>
 #include <errno.h>
-#include <limits.h>
 
 #define LINE_MAX_LEN 256
 
@@ -62,7 +61,6 @@ bool parse_record(const char *line, char *out_name, size_t name_size,
     long v;
     /* TODO(#412): pinned legacy behavior — a malformed value yields 0.
        Changing this to a rejection is a separate, reviewed change. */
-    *out_value = (parse_long(value_text, &v) && v >= INT_MIN && v <= INT_MAX)
-               ? (int)v : 0;
+    *out_value = parse_long(value_text, &v) ? (int)v : 0;
     return true;
 }

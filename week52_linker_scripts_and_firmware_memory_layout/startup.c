@@ -39,7 +39,7 @@ void (* const vector_table[])(void) = {
 };
 
 /* Freestanding builds still need these: the compiler emits calls to them for
-   struct initialisation and array copies even when you never write them.
+   struct initialization and array copies even when you never write them.
    GCC can also recognise the loops below as memset and memcpy and replace
    them with a call - to themselves. Clang never does that inside functions
    with these names; GCC has to be told, and only GCC knows the attribute. */
