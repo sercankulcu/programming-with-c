@@ -20,6 +20,12 @@ jobs:
       - name: POSIX weeks
         if: always()
         run: sh ci/build.sh POSIX
+      - name: Week 40 network smoke test
+        if: always()
+        run: sh ci/smoke_week40.sh
+      - name: Week 45 exported symbols (ELF)
+        if: always() && runner.os == 'Linux'
+        run: sh ci/abi_week45.sh
 
   windows:
     name: windows · mingw-w64 (ucrt64)

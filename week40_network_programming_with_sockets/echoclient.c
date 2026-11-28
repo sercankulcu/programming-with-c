@@ -2,8 +2,10 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <stdbool.h>
 #include <errno.h>
 #include <unistd.h>
+#include <poll.h>
 #include <sys/socket.h>
 #include <netdb.h>
 
@@ -48,19 +50,46 @@ int main(int argc, char *argv[])
 
     if (fd < 0) { perror("connect"); return EXIT_FAILURE; }
 
-    struct timeval tv = { .tv_sec = 10, .tv_usec = 0 };
-    setsockopt(fd, SOL_SOCKET, SO_RCVTIMEO, &tv, sizeof tv);
+    /* Wait on both the socket and the keyboard: the server speaks first
+       ("ready") and may answer several lines in one recv, so "send one
+       line, then read one reply" would fall out of step. */
+    struct pollfd fds[2] = {
+        { .fd = fd,           .events = POLLIN },
+        { .fd = STDIN_FILENO, .events = POLLIN },
+    };
+    nfds_t watched = 2;          /* stop watching stdin once it is done */
+    bool   input_ended = false;  /* stdin reached end of file */
+    char   buf[4096];
 
-    char line[1024];
-    while (fgets(line, sizeof line, stdin) != NULL) {
-        if (send_all(fd, line, strlen(line)) < 0) { perror("send"); break; }
+    for (;;) {
+        if (poll(fds, watched, -1) < 0) {
+            if (errno == EINTR) continue;
+            perror("poll");
+            break;
+        }
 
-        char reply[2048];
-        ssize_t r = recv(fd, reply, sizeof reply - 1, 0);   /* one recv per line: simplified */
-        if (r < 0)  { perror("recv"); break; }
-        if (r == 0) { puts("server closed the connection"); break; }
-        reply[r] = '\0';
-        fputs(reply, stdout);
+        if (fds[0].revents & (POLLIN | POLLHUP | POLLERR)) {   /* the server */
+            ssize_t r = recv(fd, buf, sizeof buf, 0);
+            if (r < 0 && errno == EINTR) continue;
+            if (r <= 0) {                /* 0: closed; < 0: reset */
+                if (!input_ended) puts("server closed the connection");
+                break;
+            }
+            fwrite(buf, 1, (size_t)r, stdout);
+            fflush(stdout);
+        }
+
+        if (watched == 2 && (fds[1].revents & (POLLIN | POLLHUP))) {  /* stdin */
+            ssize_t n = read(STDIN_FILENO, buf, sizeof buf);
+            if (n < 0 && errno == EINTR) continue;
+            if (n <= 0) {                /* end of input: tell the server */
+                input_ended = true;
+                watched = 1;
+                shutdown(fd, SHUT_WR);
+            } else if (send_all(fd, buf, (size_t)n) < 0) {
+                watched = 1;             /* keep reading what the server sent */
+            }
+        }
     }
 
     close(fd);
