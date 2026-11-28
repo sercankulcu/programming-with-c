@@ -1,0 +1,11 @@
+/* intarray.map */
+INTARRAY_2 {
+    global:
+        intarray_create;
+        intarray_destroy;
+        intarray_push;
+        intarray_count;
+        intarray_version_string;
+    local:
+        *;
+};

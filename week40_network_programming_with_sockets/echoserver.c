@@ -98,6 +98,11 @@ static void serve_connection(int fd)
 
         if (used == sizeof buffer) {        /* a line longer than the buffer */
             send_all(fd, "line too long\n", 14);
+            /* Closing while the client is still sending makes TCP reset the
+               connection, and a reset can discard the reply before it is read.
+               Stop sending, drain the rest (the 30 s timeout bounds this), then close. */
+            shutdown(fd, SHUT_WR);
+            while (recv(fd, buffer, sizeof buffer, 0) > 0) { }
             return;
         }
     }
