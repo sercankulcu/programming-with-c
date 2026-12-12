@@ -26,7 +26,7 @@ cat src/string/strlen.c
 ```
 
 ```bash
-gcc -O2 -o bench bench.c && ./bench
+gcc -O2 -fno-builtin -o bench bench.c && ./bench
 ```
 
 ```bash

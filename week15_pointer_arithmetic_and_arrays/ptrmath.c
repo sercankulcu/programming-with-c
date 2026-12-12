@@ -37,7 +37,9 @@ static size_t length_of(const char *s)
 /* Reverse traversal done safely: never forms values - 1. */
 static void print_backwards(const int *values, size_t n)
 {
-    for (const int *q = values + n; q-- > values; ) {
+    const int *q = values + n;
+    while (q > values) {
+        q--;
         printf("%d ", *q);
     }
     putchar('\n');

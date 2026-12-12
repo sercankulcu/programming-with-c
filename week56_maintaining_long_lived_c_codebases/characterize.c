@@ -8,7 +8,7 @@ int main(void)
 {
     const char *inputs[] = {
         "timeout = 30", "  name = 42  ", "key=7", "noequals",
-        "= 5", "empty =", "x = abc", "x = 99999999999", ""
+        "= 5", "empty =", "x = abc", "x = 2147483647", ""
     };
 
     for (size_t i = 0; i < sizeof inputs / sizeof inputs[0]; i++) {

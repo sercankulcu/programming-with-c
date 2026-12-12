@@ -5,18 +5,18 @@ CC      ?= cc
 CFLAGS  ?= -std=c17 -Wall -Wextra -Wpedantic -g
 LDLIBS  ?=
 
-BINS := scale variant2
+BINS := args scale
 
 all: $(BINS)
+
+args: args.c
+	$(CC) $(CFLAGS) $^ -o $@ $(LDLIBS)
 
 scale: scale.c
 	$(CC) $(CFLAGS) $^ -o $@ $(LDLIBS)
 
-variant2: variant2.c
-	$(CC) $(CFLAGS) $^ -o $@ $(LDLIBS)
-
 run: all
-	./scale
+	./args one two three
 
 clean:
 	rm -f $(BINS) *.o *.exe

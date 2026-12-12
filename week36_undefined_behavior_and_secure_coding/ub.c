@@ -102,9 +102,10 @@ int main(void)
 #endif
 
     puts("\n== 1. signed overflow ==");
+    volatile int big = INT_MAX;    /* read at run time, not folded */
     int result = 0;
     printf("  broken check, INT_MAX + 1 : %s\n",
-           add_checked_broken(INT_MAX, 1, &result) ? "ACCEPTED (wrong)"
+           add_checked_broken(big, 1, &result) ? "ACCEPTED (wrong)"
                                                    : "rejected");
     printf("  correct check, INT_MAX + 1: %s\n",
            add_checked(INT_MAX, 1, &result) ? "ACCEPTED (wrong)" : "rejected");

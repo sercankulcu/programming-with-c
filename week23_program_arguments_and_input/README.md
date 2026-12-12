@@ -4,8 +4,8 @@
 
 ## Files
 
-- `scale.c`
-- `variant2.c`
+- `args.c` — prints its command-line arguments
+- `scale.c` — the worked example: scales numbers read from standard input
 
 ## Build and run
 

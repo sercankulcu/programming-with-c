@@ -9,8 +9,10 @@ BINS := bench
 
 all: $(BINS)
 
+# -O2 to measure optimized code; -fno-builtin so the compiler cannot turn
+# naive_strlen's loop into a call to the library strlen (Clang does at -O2).
 bench: bench.c
-	$(CC) $(CFLAGS) $^ -o $@ $(LDLIBS)
+	$(CC) $(CFLAGS) -O2 -fno-builtin $^ -o $@ $(LDLIBS)
 
 run: all
 	./bench

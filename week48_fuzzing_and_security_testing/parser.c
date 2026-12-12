@@ -1,4 +1,5 @@
 /* parser.c — with three planted defects */
+#define _POSIX_C_SOURCE 200809L   /* for strtok_r under -std=c17 */
 #include "parser.h"
 #include <stdlib.h>
 #include <string.h>
@@ -14,6 +15,16 @@ struct Config {
     int   *values;
     size_t value_count;
 };
+
+/* Strip leading and trailing white space, in place. */
+static char *trim(char *s)
+{
+    while (isspace((unsigned char)*s)) s++;
+    char *end = s + strlen(s);
+    while (end > s && isspace((unsigned char)end[-1])) end--;
+    *end = '\0';
+    return s;
+}
 
 Config *config_parse(const uint8_t *data, size_t size)
 {
@@ -35,11 +46,8 @@ Config *config_parse(const uint8_t *data, size_t size)
         char *eq = strchr(line, '=');
         if (eq == NULL) continue;
         *eq = '\0';
-        char *key   = line;
-        char *value = eq + 1;
-
-        while (*key == ' ')   key++;
-        while (*value == ' ') value++;
+        char *key   = trim(line);
+        char *value = trim(eq + 1);
 
         if (strcmp(key, "timeout") == 0) {
             c->timeout = atoi(value);                 /* DEFECT 1 */
