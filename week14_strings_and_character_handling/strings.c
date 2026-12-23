@@ -31,7 +31,7 @@ static int my_strcmp(const char *a, const char *b)
     return (unsigned char)*a - (unsigned char)*b;
 }
 
-/* --- a safe copy, which the library does not provide --- */
+/* --- a safe copy, which standard C does not provide --- */
 
 static bool copy_into(char *dst, size_t dst_size, const char *src)
 {

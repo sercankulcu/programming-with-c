@@ -31,7 +31,8 @@ scan-build make                              # clang, whole project
 ```
 
 ```bash
-gcc --coverage -O0 -o tests tests.c lib.c
+gcc --coverage -O0 -c tests.c lib.c
+gcc --coverage -o tests tests.o lib.o
 ./tests
 gcov lib.c
 # or, readable:
@@ -45,17 +46,20 @@ gcc -std=c17 -Wall -Wextra -g -O1 -fsanitize=address,undefined -o tests tests.c
 ```
 
 ```bash
-gcc -std=c17 --coverage -O0 -o tests_cov tests.c
+gcc -std=c17 --coverage -O0 -c tests.c
+gcc --coverage -o tests_cov tests.o
 ./tests_cov
 gcov tests.c | head -5
 less tests.c.gcov      # lines marked ##### were never executed
 ```
 
 ```bash
+gcc -std=c17 -g -O0 -o tests tests.c
 ./tests                      # FAIL: m->count was 3, expected 2
 gdb ./tests
 (gdb) break map_remove
-(gdb) run
+(gdb) run                    # first stop: test_empty, key "absent"
+(gdb) continue               # next stop: test_collisions, key "k10"
 (gdb) finish
 (gdb) print m->count
 ```

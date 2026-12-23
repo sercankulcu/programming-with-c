@@ -226,7 +226,7 @@ int main(int argc, char *argv[])
         }
     }
 
-    if (out != stdout && fclose(out) != 0) {
+    if ((out == stdout ? fflush(out) : fclose(out)) != 0) {
         perror("closing output");
         status = EXIT_FAILURE;
     }

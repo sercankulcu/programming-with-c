@@ -24,7 +24,7 @@ objdump -d --demangle prog.o | less          # disassemble an object file
 ```
 
 ```bash
-gcc -std=c17 -Wall -Wextra -O2 -o perf perf.c
+gcc -std=gnu17 -Wall -Wextra -O2 -o perf perf.c
 ./perf
 ```
 
@@ -34,12 +34,12 @@ perf stat -e cache-misses,cache-references,instructions,cycles ./perf
 
 ```bash
 gcc -O2 -S perf.c -o perf.s
-sed -n '/^sum_to:/,/ret/p' perf.s
+sed -n '/^sum_to/,/ret/p' perf.s      # GCC may name it sum_to.constprop.0
 ```
 
 ```bash
 gcc -O0 -S perf.c -o perf0.s
-sed -n '/^sum_to:/,/ret/p' perf0.s      # a literal loop, everything in memory
+sed -n '/^sum_to/,/ret/p' perf0.s      # a literal loop, everything in memory
 ```
 
 ```bash

@@ -133,8 +133,8 @@ int main(void)
     double loop_secs = now() - t;
     printf("  sum 1..100000000 = %lld in %.4f s\n", total, loop_secs);
     puts("  compile at -O2 and inspect the assembly:");
-    puts("    gcc -O2 -S perf.c -o perf.s && grep -A20 'sum_to:' perf.s");
-    puts("  the loop may have become a closed-form multiplication");
+    puts("    gcc -O2 -S perf.c -o perf.s && grep -A20 '^sum_to' perf.s");
+    puts("  the loop may have become a single constant");
 
     return EXIT_SUCCESS;
 }

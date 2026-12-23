@@ -264,7 +264,7 @@ int main(void)
     printf("  sum_all(5, 10,20,30,40,50) = %d\n",
            sum_all(5, 10, 20, 30, 40, 50));
     printf("  sentinel-terminated: ");
-    print_all("alpha", "beta", "gamma", NULL);
+    print_all("alpha", "beta", "gamma", (char *)NULL);
     log_message("a wrapped printf, value = %d\n", 42);
 
     puts("\n== _Generic ==");

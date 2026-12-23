@@ -1,4 +1,5 @@
 #include "config.h"
+#include <limits.h>
 
 /* Load a configuration file and install it as the active config.
  * On failure the previous configuration remains installed and is
@@ -44,7 +45,7 @@ int config_reload(const char *path)
 
         if (strcmp(key, "timeout") == 0) {
             long v;
-            if (!parse_long(value, &v) || v < 0) {
+            if (!parse_long(value, &v) || v < 0 || v > INT_MAX) {
                 goto cleanup;            /* refuse rather than default to 0 */
             }
             fresh->timeout = (int)v;

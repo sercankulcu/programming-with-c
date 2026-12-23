@@ -5,14 +5,14 @@ CC      ?= cc
 CFLAGS  ?= -std=c17 -Wall -Wextra -Wpedantic -g
 LDLIBS  ?=
 
-BINS := bits variant2
+BINS := bits sum
 
 all: $(BINS)
 
 bits: bits.c
 	$(CC) $(CFLAGS) $^ -o $@ $(LDLIBS)
 
-variant2: variant2.c
+sum: sum.c
 	$(CC) $(CFLAGS) $^ -o $@ $(LDLIBS)
 
 run: all

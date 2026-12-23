@@ -24,7 +24,7 @@ static void dev_write(void *ctx, uint8_t byte)
    down and reloads, so now - last would be meaningless across a reload. */
 static volatile uint32_t tick_count;
 
-void SysTick_Handler(void) { tick_count++; }
+void systick_handler(void) { tick_count++; }
 
 static uint32_t dev_ticks(void *ctx) { (void)ctx; return tick_count; }
 

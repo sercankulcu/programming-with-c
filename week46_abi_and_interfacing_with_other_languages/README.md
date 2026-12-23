@@ -14,7 +14,6 @@
 
 ```bash
 make
-make run
 ```
 
 ## Experiments from the notes

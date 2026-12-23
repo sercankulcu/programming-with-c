@@ -34,7 +34,7 @@ int main(void)
            DBL_DIG, DBL_EPSILON);
 
     puts("\n-- what the standard actually guarantees --");
-    puts("char       at least  -127 .. 127");
+    puts("signed char at least -127 .. 127");
     puts("short      at least  -32767 .. 32767");
     puts("int        at least  -32767 .. 32767");
     puts("long       at least  -2147483647 .. 2147483647");

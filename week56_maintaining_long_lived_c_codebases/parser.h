@@ -11,7 +11,8 @@
 
 /* Parse "name=value" out of line. Writes at most name_size bytes to out_name
    (always terminated) and the number to out_value. Returns false and leaves
-   the outputs untouched if the line does not parse. */
+   the outputs untouched if the line does not parse. If the name does not
+   fit, returns false and out_name holds the truncated name. */
 bool parse_record(const char *line, char *out_name, size_t name_size,
                   int *out_value);
 

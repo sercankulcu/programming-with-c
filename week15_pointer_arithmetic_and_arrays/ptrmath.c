@@ -13,7 +13,7 @@ static long sum_indexed(const int *values, size_t n)
     return total;
 }
 
-/* Pointer style: identical machine code on any modern compiler. */
+/* Pointer style: equivalent machine code on a modern compiler. */
 static long sum_pointer(const int *values, size_t n)
 {
     long total = 0;

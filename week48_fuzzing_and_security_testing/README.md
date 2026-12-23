@@ -21,6 +21,7 @@ are supposed to fail.
 
 ```bash
 clang -g -O1 -fsanitize=fuzzer,address,undefined \
+      -fno-sanitize-recover=undefined \
       -o fuzz_parser fuzz_parser.c parser.c
 ./fuzz_parser corpus/ -max_len=4096
 ```
@@ -48,6 +49,7 @@ cp crash-a1b2c3d4 tests/regressions/overflow-in-length-field
 
 ```bash
 clang -g -O1 -fsanitize=fuzzer,address,undefined \
+      -fno-sanitize-recover=undefined \
       -o fuzz_parser fuzz_parser.c parser.c
 
 mkdir -p corpus

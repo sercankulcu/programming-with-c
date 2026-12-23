@@ -3,8 +3,8 @@ import ctypes, os
 
 lib = ctypes.CDLL(os.path.abspath("libmathlib.so"))
 
-# Declare every signature. ctypes assumes int otherwise, and a wrong
-# assumption about a double is silent corruption, not an error.
+# Declare every signature. Without argtypes ctypes refuses a float;
+# without restype it reads a double result as an int, silently.
 lib.ml_add.argtypes = [ctypes.c_int, ctypes.c_int]
 lib.ml_add.restype  = ctypes.c_int
 

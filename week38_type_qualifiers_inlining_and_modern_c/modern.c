@@ -88,13 +88,14 @@ _Noreturn static void fatal(const char *msg)
 /* ---------- setjmp / longjmp ---------- */
 
 static jmp_buf recovery;
+static int landed;                      /* set just before the jump */
 
 static void level_three(int depth)
 {
     printf("    level three, depth %d\n", depth);
     if (depth > 2) {
         puts("    jumping back, skipping every frame between");
-        longjmp(recovery, depth);       /* no cleanup runs */
+        landed = depth; longjmp(recovery, depth);   /* no cleanup runs */
     }
 }
 static void level_two(int depth)   { printf("   level two\n");  level_three(depth); }
@@ -163,8 +164,8 @@ int main(void)
     puts("  volatile does NOT make ++ atomic — that is week 41");
 
     puts("\n== setjmp and longjmp ==");
-    int landed = setjmp(recovery);
-    if (landed == 0) {
+    if (setjmp(recovery) == 0) {
+        landed = 0;
         puts("  first pass, descending:");
         level_one(3);
         puts("  never reached");

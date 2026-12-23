@@ -61,7 +61,8 @@ static void put_q16(q16_t q)
 
 typedef struct Block { struct Block *next; } Block;
 
-static uint8_t pool_storage[POOL_BLOCKS * POOL_BLOCK_SIZE];
+static _Alignas(max_align_t) uint8_t    /* used as Block: must be aligned */
+    pool_storage[POOL_BLOCKS * POOL_BLOCK_SIZE];
 static Block  *free_list;
 static uint32_t pool_in_use;
 static uint32_t pool_peak;

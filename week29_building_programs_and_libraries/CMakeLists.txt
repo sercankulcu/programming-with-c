@@ -14,7 +14,8 @@ add_executable(app main.c)
 target_link_libraries(app PRIVATE intarray)
 
 if(ENABLE_ASAN)
-    # the flag has to reach both compiling and linking
-    add_compile_options(-fsanitize=address,undefined -g)
-    add_link_options(-fsanitize=address,undefined)
+    # PUBLIC: the library, and everything that links it, is compiled and
+    # linked with the sanitizers
+    target_compile_options(intarray PUBLIC -fsanitize=address,undefined -g)
+    target_link_options(intarray PUBLIC -fsanitize=address,undefined)
 endif()

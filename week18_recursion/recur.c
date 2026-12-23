@@ -90,7 +90,7 @@ static int max_depth = 0;
 static void probe(int depth)
 {
     max_depth = depth;
-    if (depth < 200000) {
+    if (depth < 10000000) {
         probe(depth + 1);
     }
 }

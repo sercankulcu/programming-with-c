@@ -44,8 +44,3 @@ gcc app.c $(pkg-config --cflags --libs intarray) -o app
 pkg-config --modversion intarray
 pkg-config --atleast-version=2.1 intarray && echo "new enough"
 ```
-
-```bash
-make
-make check
-```

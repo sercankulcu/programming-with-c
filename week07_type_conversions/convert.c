@@ -9,11 +9,11 @@
 static bool nearly_equal(double a, double b, double relative)
 {
     double diff = fabs(a - b);
-    if (diff <= DBL_EPSILON) {
+    if (a == b || diff <= DBL_EPSILON) {
         return true;
     }
     double scale = fmax(fabs(a), fabs(b));
-    return diff <= relative * scale;
+    return isfinite(diff) && diff <= relative * scale;
 }
 
 int main(void)

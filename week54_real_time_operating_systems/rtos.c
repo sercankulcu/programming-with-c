@@ -99,7 +99,7 @@ static void report_task(void *arg)
     uart_puts(" ticks  (wanted 10)\n");
 
     uart_puts("\nstack high-water marks (words unused):\n");
-    uart_puts("  sensor : ");
+    uart_puts("  report : ");
     put_int((int32_t)uxTaskGetStackHighWaterMark(NULL));
     uart_puts("\n");
     uart_puts("  free heap: ");

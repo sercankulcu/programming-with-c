@@ -23,7 +23,7 @@ These are the commands the lecture notes ask you to run — including the ones t
 are supposed to fail.
 
 ```bash
-gcc -std=c17 -Wall -Wextra -g -fsanitize=address -o filter filter.c
+gcc -std=gnu17 -Wall -Wextra -g -fsanitize=address -o filter filter.c
 ```
 
 ```bash

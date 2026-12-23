@@ -8,12 +8,13 @@
 #define UART_FR   (*(volatile uint32_t *)(UART0_BASE + 0x018))
 #define UART_FR_TXFF (1u << 5)          /* transmit FIFO full */
 
-/* Initialized: lives in .data, copied from flash by the startup code. */
-static uint32_t boot_marker = 0xDEADBEEF;
+/* Initialized: lives in .data, copied from flash by the startup code.
+   volatile, or the optimizer folds the value into the code. */
+static volatile uint32_t boot_marker = 0xDEADBEEF;
 
 /* Zero-initialized: lives in .bss, cleared by the startup code. */
 static uint32_t counter;
-static uint8_t  buffer[256];
+static volatile uint8_t buffer[256];
 
 static void uart_putc(char c)
 {

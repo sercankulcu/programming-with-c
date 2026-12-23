@@ -143,6 +143,7 @@ int main(void)
         return EXIT_FAILURE;
     }
 
+    setvbuf(stdout, NULL, _IOLBF, 0);       /* flush at every newline, even to a file */
     printf("parent pid %ld\n\n", (long)getpid());
 
     puts("== 1. fork: two processes, one program ==");

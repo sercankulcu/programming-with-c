@@ -57,6 +57,6 @@ gdb-multiarch firmware.elf
 (gdb) continue
 (gdb) print *p
 (gdb) print p->line
-(gdb) watch p->used             # who changes it, and when
-(gdb) print/x *(UART_Type *)0x4000C000
+(gdb) watch -l p->used          # who changes it, and when
+(gdb) x/xw 0x4000C018           # the UART flag register
 ```

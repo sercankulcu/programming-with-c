@@ -18,6 +18,7 @@ static void put_hex(uint32_t v)
 /* Deliberately WITHOUT volatile, to be inspected in the disassembly. */
 #define UART_FR_UNSAFE (*(uint32_t *)0x4000C018u)
 
+__attribute__((noinline))
 static void demonstrate_without_volatile(void)
 {
     uart_puts("reading FR without volatile three times:\n");

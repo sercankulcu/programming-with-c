@@ -15,14 +15,15 @@ all run clean:
 else
 
 CC     := clang
-CFLAGS ?= -std=gnu17 -Wall -Wextra -g -O1 -fsanitize=fuzzer,address,undefined
+CFLAGS ?= -std=gnu17 -Wall -Wextra -g -O1 -fsanitize=fuzzer,address,undefined \
+           -fno-sanitize-recover=undefined
 
 all: fuzz_parser
 
 fuzz_parser: fuzz_parser.c parser.c
 	$(CC) $(CFLAGS) $^ -o $@
 
-run: fuzz_parser
+run: fuzz_parser corpus
 	./fuzz_parser -max_total_time=30 corpus
 
 corpus:

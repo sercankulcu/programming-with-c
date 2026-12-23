@@ -1,6 +1,6 @@
 --- a/src/config.c
 +++ b/src/config.c
-@@ -40,6 +40,38 @@ static Config *global_config = NULL;
+@@ -39,0 +40,28 @@ static Config *global_config = NULL;
 +/* Load a configuration file and install it. */
 +int config_reload(const char *path)
 +{

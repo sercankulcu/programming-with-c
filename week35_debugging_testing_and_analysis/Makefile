@@ -15,7 +15,9 @@ tests: tests.c
 run: all
 	./tests
 
+test: run
+
 clean:
 	rm -f $(BINS) *.o *.exe
 
-.PHONY: all run clean
+.PHONY: all run test clean

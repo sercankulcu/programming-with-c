@@ -66,7 +66,8 @@ static void conn_close(Connection *c)
 /* Ask for writability only while there is something to write. */
 static void conn_update_interest(Connection *c)
 {
-    struct epoll_event ev = { .data.fd = c->fd, .events = EPOLLIN };
+    struct epoll_event ev = { .data.fd = c->fd };
+    ev.events = c->closing ? 0 : EPOLLIN;  /* closing: read no more */
     if (c->out_used > c->out_sent) {
         ev.events |= EPOLLOUT;
     }
@@ -130,8 +131,7 @@ static void conn_readable(Connection *c)
             continue;                      /* drain: there may be more */
         }
         if (n == 0) {                      /* orderly close */
-            c->closing = true;
-            c->out_used = c->out_sent;     /* nothing left to deliver */
+            c->closing = true;             /* queued replies still go out */
             break;
         }
         if (errno == EAGAIN || errno == EWOULDBLOCK) break;   /* normal */
@@ -154,6 +154,7 @@ static void conn_writable(Connection *c)
         if (n < 0 && (errno == EAGAIN || errno == EWOULDBLOCK)) return;
         if (n < 0 && errno == EINTR) continue;
         c->closing = true;
+        c->out_used = c->out_sent;         /* undeliverable: drop it */
         return;
     }
     c->out_used = c->out_sent = 0;         /* buffer drained */
@@ -169,7 +170,7 @@ static void accept_new(int listener)
             perror("accept");
             return;
         }
-        if (!set_nonblocking(fd)) { close(fd); continue; }
+        if (fd >= 65536 || !set_nonblocking(fd)) { close(fd); continue; }
 
         Connection *c = calloc(1, sizeof *c);
         if (c == NULL) { close(fd); continue; }

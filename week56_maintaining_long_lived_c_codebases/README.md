@@ -30,7 +30,7 @@ gcc -Wstrict-prototypes -Wold-style-definition -Wmissing-prototypes ..
 ```bash
 gcc -O2 -S -w legacy.c -o legacy.s
 gcc -O2 -S -w parser.c -o parser.s
-diff legacy.s parser.s        # identical means the behavior cannot have changed
+diff legacy.s parser.s        # not identical: the interface changed, so rely on the tests
 ```
 
 ```bash
@@ -40,7 +40,8 @@ gcc -fanalyzer ..                              # week 35's static analysis
 ```
 
 ```bash
-gcc -w -o characterize characterize.c legacy.c && ./characterize > pinned.h
+gcc -std=c89 -w -c legacy.c        # implicit int is an error in newer standards
+gcc -w -o characterize characterize.c legacy.o && ./characterize > pinned.h
 ```
 
 ```bash

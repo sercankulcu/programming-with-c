@@ -2,6 +2,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include <errno.h>
+#include <limits.h>
 #include <assert.h>
 #include <stdbool.h>
 
@@ -79,7 +80,8 @@ static FcStatus double_numbers(const char *in_path, const char *out_path,
         errno = 0;
         char *end;
         long value = strtol(buffer, &end, 10);
-        if (end == buffer || *end != '\0' || errno == ERANGE) {
+        if (end == buffer || *end != '\0' || errno == ERANGE
+            || value > LONG_MAX / 2 || value < LONG_MIN / 2) {
             status = FC_BAD_FORMAT;
             goto cleanup;
         }
@@ -134,12 +136,13 @@ static void try_case(const char *label, const char *contents)
     long lines = -1;
     FcStatus s = double_numbers(contents == NULL ? "does_not_exist.txt" : in,
                                 out, &lines);
+    int saved = errno;                    /* before printf can change it */
 
     printf("  %-22s -> %-16s", label, fc_status_name(s));
     if (s == FC_OK) {
         printf("(%ld lines)\n", lines);
     } else if (s == FC_ERRNO) {
-        printf("(%s)\n", strerror(errno));
+        printf("(%s)\n", strerror(saved));
     } else {
         printf("(lines_out untouched: %ld)\n", lines);
     }
@@ -150,7 +153,7 @@ static void try_case(const char *label, const char *contents)
 
 int main(void)
 {
-    puts("== one contract, every failure path exercised ==");
+    puts("== one contract, several kinds of failure ==");
     try_case("normal input",     "1\n2\n3\n");
     try_case("blank lines",      "1\n\n2\n");
     try_case("not a number",     "1\nabc\n");

@@ -47,7 +47,7 @@ static void rgb_unpack(uint32_t rgb, uint8_t *r, uint8_t *g, uint8_t *b)
     *b = (uint8_t)( rgb        & 0xFFu);
 }
 
-/* ---------- counting set bits, three ways ---------- */
+/* ---------- counting set bits, two ways ---------- */
 
 static int popcount_naive(uint32_t v)
 {

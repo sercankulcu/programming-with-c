@@ -33,6 +33,6 @@ gcc -std=c17 -Wall -Wextra -g -pthread -fsanitize=thread -o concurrent_tsan conc
 ```
 
 ```bash
-gdb -p $(pgrep concurrent)
+sudo gdb -p $(pgrep concurrent)
 (gdb) thread apply all bt
 ```

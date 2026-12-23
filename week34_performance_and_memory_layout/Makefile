@@ -6,7 +6,7 @@ CC      ?= cc
 # __STRICT_ANSI__, and _POSIX_C_SOURCE opens them on glibc but *restricts*
 # them on macOS. -std=gnu17 is the one setting that works on all three
 # libcs; the language accepted is still C17.
-CFLAGS  ?= -std=gnu17 -Wall -Wextra -Wpedantic -g
+CFLAGS  ?= -std=gnu17 -Wall -Wextra -Wpedantic -O2 -g
 LDLIBS  ?=
 
 BINS := perf

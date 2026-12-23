@@ -5,7 +5,7 @@
 ## Files
 
 - `bits.c`
-- `variant2.c`
+- `sum.c`
 
 ## Build and run
 

@@ -74,6 +74,7 @@ void uart0_handler(void)
 {
     isr_entries++;
 
+    UART0->ICR = ICR_RXIC;    /* acknowledge first, then drain */
     while ((UART0->FR & FR_RXFE) == 0) {          /* drain the FIFO */
         uint8_t byte = (uint8_t)(UART0->DR & 0xFFu);
 
@@ -86,7 +87,6 @@ void uart0_handler(void)
         }
     }
 
-    UART0->ICR = ICR_RXIC;    /* acknowledge, or we re-enter forever */
 }
 
 /* ---------- consumer side ---------- */
@@ -140,7 +140,6 @@ static void systick_init(uint32_t reload)
 static void uart_irq_init(void)
 {
     UART0->IM  = IM_RXIM;       /* interrupt when a byte arrives */
-    UART0->ICR = 0x7FFu;        /* clear anything pending */
     NVIC_ISER0 = (1u << UART0_IRQ);
 }
 
@@ -148,7 +147,7 @@ int main(void)
 {
     UART0->CTL = 0;
     UART0->IBRD = 10; UART0->FBRD = 54;
-    UART0->LCRH = (3u << 5) | (1u << 4);
+    UART0->LCRH = (3u << 5);   /* 8 bits, FIFO off: one interrupt per byte */
     UART0->CTL = 1u | (1u << 8) | (1u << 9);
 
     puts_raw("\n=== interrupts ===\n");
@@ -183,7 +182,8 @@ int main(void)
             puts_raw("' at tick "); put_uint(tick_count); puts_raw("\n");
         }
 
-        if (tick_count % 5000 == 0 && tick_count > 0) {
+        uint32_t now = tick_count;     /* one read, two tests */
+        if (now % 5000 == 0 && now > 0) {
             puts_raw("  ... 5000 ticks, loop still running\n");
             while (tick_count % 5000 == 0) { }   /* print once */
         }

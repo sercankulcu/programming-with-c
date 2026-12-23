@@ -39,10 +39,8 @@ static bool read_int_in_range(const char *prompt, int low, int high, int *out)
             continue;
         }
 
-        if (!discard_line()) {               /* remove the trailing newline
+        discard_line();                      /* remove the trailing newline
                                                 and anything after the number */
-            return false;
-        }
 
         if (value < low || value > high) {
             fprintf(stderr, "  %d is out of range — try again\n", value);

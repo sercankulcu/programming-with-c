@@ -1,3 +1,4 @@
+#include <stdint.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -78,12 +79,12 @@ typedef struct Map Map;
 
 static size_t hash_string(const char *s)
 {
-    size_t h = 14695981039346656037u;
+    uint64_t h = 14695981039346656037u;
     for (; *s != '\0'; s++) {
         h ^= (unsigned char)*s;
         h *= 1099511628211u;
     }
-    return h;
+    return (size_t)h;
 }
 
 static Map *map_create(void)
@@ -240,11 +241,11 @@ int main(void)
     printf("\n  height = %d for 7 keys (log2(7) = 2.8)\n", tree_height(root));
 
     int steps = 0;
-    printf("  contains 40: %s in %d comparisons\n",
-           tree_contains(root, 40, &steps) ? "yes" : "no", steps);
+    bool found = tree_contains(root, 40, &steps);    /* call first, then read steps */
+    printf("  contains 40: %s in %d comparisons\n", found ? "yes" : "no", steps);
     steps = 0;
-    printf("  contains 45: %s in %d comparisons\n",
-           tree_contains(root, 45, &steps) ? "yes" : "no", steps);
+    found = tree_contains(root, 45, &steps);
+    printf("  contains 45: %s in %d comparisons\n", found ? "yes" : "no", steps);
 
     long visited = 0;
     tree_inorder(root, count_key, &visited);
@@ -282,9 +283,9 @@ int main(void)
 
     int value;
     steps = 0;
+    found = map_get(m, "gamma", &value, &steps);
     printf("  get \"gamma\": %s = %d in %d probes\n",
-           map_get(m, "gamma", &value, &steps) ? "found" : "missing",
-           value, steps);
+           found ? "found" : "missing", value, steps);
     printf("  get \"omega\": %s\n",
            map_get(m, "omega", &value, NULL) ? "found" : "missing");
 

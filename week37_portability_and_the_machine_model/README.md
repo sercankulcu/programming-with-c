@@ -19,13 +19,12 @@ These are the commands the lecture notes ask you to run — including the ones t
 are supposed to fail.
 
 ```bash
-gcc -std=c17 -Wall -Wextra -g -fsanitize=address,undefined -o portable portable.c
+gcc -std=c17 -D_POSIX_C_SOURCE=200809L -Wall -Wextra -g -fsanitize=address,undefined -o portable portable.c
 ./portable
 ```
 
 ```bash
 ./portable | grep -A1 'first 20 bytes'
-xxd -l 20 record.bin           # for comparison with a raw struct dump
 ```
 
 ```bash

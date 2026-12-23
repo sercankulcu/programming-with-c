@@ -34,7 +34,7 @@ IntArray *intarray_create(size_t initial_capacity)
     if (a == NULL) {
         return NULL;
     }
-    a->data = malloc(initial_capacity * sizeof *a->data);
+    a->data = calloc(initial_capacity, sizeof *a->data);   /* checks for overflow */
     if (a->data == NULL) {
         free(a);                    /* release what we got */
         return NULL;

@@ -8,7 +8,8 @@
 #define SAMPLES 100000
 #define BUCKETS 10
 
-/* Unbiased 0..n-1, by rejecting the uneven tail of the range. */
+/* Unbiased 0..n-1, by rejecting the uneven tail of the range.
+   Needs 1 <= n <= RAND_MAX. */
 static int uniform(int n)
 {
     int limit = RAND_MAX - (RAND_MAX % n);
@@ -106,7 +107,7 @@ int main(void)
     printf("  busy loop: %.4f CPU seconds, %.0f wall seconds (sum %.0f)\n",
            busy_cpu, busy_wall, waste);
     puts("  for a CPU-bound loop these agree; for a sleeping or blocked");
-    puts("  program clock() would report almost nothing");
+    puts("  program clock() would report almost nothing (except on Windows)");
 
     /* --- math.h traps --- */
     puts("\n== math.h details ==");

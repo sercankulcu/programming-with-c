@@ -19,7 +19,7 @@ These are the commands the lecture notes ask you to run — including the ones t
 are supposed to fail.
 
 ```bash
-gcc -std=c17 -Wall -Wextra -O2 -o modern modern.c
+gcc -std=c17 -D_POSIX_C_SOURCE=200809L -Wall -Wextra -O2 -o modern modern.c
 ./modern
 ```
 

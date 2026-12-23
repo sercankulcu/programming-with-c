@@ -153,12 +153,12 @@ static double time_list_traversal(void)
     for (int i = 0; i < N; i++) list_push_front(&l, i);
 
     clock_t t0 = clock();
-    long sum = 0;
+    long long sum = 0;
     for (int pass = 0; pass < 20; pass++) {
         for (const Node *n = l.head; n != NULL; n = n->next) sum += n->value;
     }
     double secs = (double)(clock() - t0) / CLOCKS_PER_SEC;
-    printf("    (list sum %ld)\n", sum);
+    printf("    (list sum %lld)\n", sum);
     list_destroy(&l);
     return secs;
 }
@@ -170,12 +170,12 @@ static double time_array_traversal(void)
     for (int i = 0; i < N; i++) a[i] = i;
 
     clock_t t0 = clock();
-    long sum = 0;
+    long long sum = 0;
     for (int pass = 0; pass < 20; pass++) {
         for (int i = 0; i < N; i++) sum += a[i];
     }
     double secs = (double)(clock() - t0) / CLOCKS_PER_SEC;
-    printf("    (array sum %ld)\n", sum);
+    printf("    (array sum %lld)\n", sum);
     free(a);
     return secs;
 }

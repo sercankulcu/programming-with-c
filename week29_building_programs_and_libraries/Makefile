@@ -26,6 +26,7 @@ asan: intarray.c main.c
 
 # 3. a static library: the code is copied into the executable
 static: intarray.c main.c
+	rm -f libintarray.so     # otherwise -lintarray would pick the shared library
 	$(CC) $(CFLAGS) -c intarray.c -o intarray.o
 	ar rcs libintarray.a intarray.o
 	$(CC) $(CFLAGS) main.c -L. -lintarray -o app-static
@@ -39,6 +40,7 @@ shared: intarray.c main.c
 
 # the linking-order failure from the notes: this one is meant to fail
 wrong-order: intarray.c main.c
+	rm -f libintarray.so     # otherwise -lintarray would pick the shared library
 	$(CC) $(CFLAGS) -c intarray.c -o intarray.o
 	ar rcs libintarray.a intarray.o
 	-$(CC) $(CFLAGS) -L. -lintarray main.c -o app-wrong

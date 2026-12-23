@@ -7,6 +7,7 @@ extern uint32_t _data_load, _data_start, _data_end;
 extern uint32_t _bss_start, _bss_end;
 
 int main(void);
+void paint_stack(void);          /* layout.c: fills the unused stack */
 
 void reset_handler(void)
 {
@@ -22,6 +23,7 @@ void reset_handler(void)
     }
 
     /* 3. only now may C code with globals run */
+    paint_stack();
     main();
 
     for (;;) { }                 /* main must never return */
